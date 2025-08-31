@@ -1,0 +1,62 @@
+﻿@model Shop.ViewModels.EditProductVm
+@{
+	ViewData["Title"] = "Редактирование товара";
+}
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" asp-route-id="@Model.Id">
+	<div class="mb-3">
+		<input type="hidden" asp-for="Id" />
+		<input type="hidden" asp-for="ImagePath" />
+
+		<label asp-for="Name" class="form-label"></label>
+		<input asp-for="Name" class="form-control" />
+		<span asp-validation-for="Name" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Type" class="form-label"></label>
+		<input asp-for="Type" class="form-control" />
+		<span asp-validation-for="Type" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Description" class="form-label"></label>
+		<textarea asp-for="Description" rows="4"></textarea>
+		<span asp-validation-for="Description" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Price" class="form-label"></label>
+		<input asp-for="Price" class="form-control" />
+		<span asp-validation-for="Price" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<img src="@(string.IsNullOrWhiteSpace(Model.ImagePath) ? "/images/products/default.jpg" : Model.ImagePath)" />
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="NewImage" class="form-label"></label>
+		<input asp-for="NewImage" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+		<span asp-validation-for="NewImage" class="text-danger"></span>
+	</div>
+
+	<div class="form-check mb-3">
+		<input asp-for="RemoveImage" class="form-check-input"/>
+		<label asp-for="RemoveImage" class="form-check-label">Удалить картинку и поставить стандартную</label>
+	</div>
+
+
+	<div class="mb-3">
+		<label asp-for="Manufacturer" class="form-label"></label>
+		<input asp-for="Manufacturer" class="form-control" />
+		<span asp-validation-for="Manufacturer" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<button type="submit" class="btn btn-primary">Сохранить</button>
+		<a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+	</div>
+</form>
+
+<div asp-validation-summary="ModelOnly"></div>

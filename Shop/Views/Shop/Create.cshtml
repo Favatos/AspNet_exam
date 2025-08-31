@@ -1,0 +1,51 @@
+﻿@model Shop.ViewModels.CreateProductVm
+@{
+	ViewData["Title"] = "Создание товара";
+}
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+	<div class="mb-3">
+		<label asp-for="Name" class="form-label"></label>
+		<input asp-for="Name" class="form-control" />
+		<span asp-validation-for="Name" class="text-danger"></span> 
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Type" class="form-label"></label>
+		<input asp-for="Type" class="form-control" />
+		<span asp-validation-for="Type" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Description" class="form-label"></label>
+		<textarea asp-for="Description" rows="4" class="form-control"></textarea>
+		<span asp-validation-for="Description" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Price" class="form-label"></label>
+		<input asp-for="Price" class="form-control"/>
+		<span asp-validation-for="Price" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Image" class="form-label"></label>
+		<input asp-for="Image" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+		<span asp-validation-for="Image" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Manufacturer" class="form-label"></label>
+		<input asp-for="Manufacturer" class="form-control" />
+		<span asp-validation-for="Manufacturer" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<button type="submit" class="btn btn-primary">Сохранить</button>
+		<a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+	</div>
+</form>
+
+<div asp-validation-summary="ModelOnly"></div>
+
+

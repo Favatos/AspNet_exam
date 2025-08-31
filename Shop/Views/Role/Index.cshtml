@@ -1,0 +1,56 @@
+﻿@using Shop.ViewModels
+@model RoleIndexViewModel
+
+<h2>Управление ролями</h2>
+
+<h3>Таблица ролей</h3>
+<p>
+	<a asp-action="Create" class="btn btn-success">Добавить роль</a>
+</p>
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>Название роли</th>
+			<th>Действия</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach(string role in Model.Roles)
+		{
+			<tr>
+				<td>@role</td>
+				<td>
+					<a asp-action="Delete" asp-route-roleName="@role"
+					   class="btn btn-outline-danger btn-sm">Удалить</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
+<hr />
+
+<h3>Пользователи</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Текущая роль</th>
+            <th style="width:150px">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.Users)
+        {
+            <tr>
+                <td>@u.User.Email</td>
+                <td>@u.RoleName</td>
+                <td>
+                    <a asp-action="SetRole" asp-route-userId="@u.User.Id"
+                       class="btn btn-primary btn-sm">Изменить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

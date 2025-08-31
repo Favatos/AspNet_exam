@@ -1,0 +1,29 @@
+﻿@model Shop.ViewModels.SetRoleViewModel
+@{
+    ViewData["Title"] = "Назначить роль";
+}
+
+<h3>@ViewData["Title"] для @Model.UserId (@Model.Email)</h3>
+
+<form asp-action="SetRole" method="post">
+    <input asp-for="UserId" type="hidden" />
+
+    <div class="mb-3">
+        <label class="form-label">Роль</label>
+        <select asp-for="SelectedRole" class="form-select">
+            <option value="">— без роли —</option>
+            @foreach (var r in Model.Roles)
+            {
+                <option value="@r" selected="@(r == Model.SelectedRole)">@r</option>
+            }
+        </select>
+        <span asp-validation-for="SelectedRole" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </div>
+
+    <div class="text-danger mt-3" asp-validation-summary="ModelOnly"></div>
+</form>
